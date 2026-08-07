@@ -176,7 +176,7 @@ export function Homepage() {
             View all projects →
           </Link>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px" }}>
+        <div className="scape-featured-grid">
           {featured.map((p) => (
             <Link key={p.slug} to={`/projects/${p.slug}`} style={{ position: "relative", display: "block", height: 520, overflow: "hidden" }}>
               <img src={p.image} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -242,9 +242,9 @@ export function Homepage() {
       {/* 07 — Materials */}
       <section id="materials" style={{ background: "var(--warm-white)", padding: "0 48px 96px" }}>
         <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>07&nbsp;&nbsp;MATERIALS</span>
-        <div style={{ display: "flex", gap: "16px", marginTop: 32 }}>
+        <div className="scape-materials-row">
           {materials.map((m) => (
-            <div key={m.name} style={{ flex: 1 }}>
+            <div key={m.name}>
               <img src={m.image} alt={m.name} style={{ width: "100%", height: 300, objectFit: "cover", marginBottom: 12 }} />
               <span style={{ fontSize: 13, color: "var(--text-ink)" }}>{m.name}</span>
             </div>
@@ -298,6 +298,45 @@ export function Homepage() {
         @keyframes scape-kenburns {
           from { transform: scale(1); }
           to { transform: scale(1.08); }
+        }
+
+        .scape-featured-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        .scape-materials-row {
+          display: flex;
+          gap: 16px;
+          margin-top: 32px;
+        }
+        .scape-materials-row > div {
+          flex: 1;
+        }
+
+        @media (max-width: 640px) {
+          .scape-featured-grid {
+            display: flex;
+            overflow-x: auto;
+            gap: 16px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+          }
+          .scape-featured-grid > a {
+            flex: 0 0 82%;
+            scroll-snap-align: start;
+          }
+          .scape-materials-row {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+          }
+          .scape-materials-row > div {
+            flex: 0 0 140px;
+            scroll-snap-align: start;
+          }
         }
       `}</style>
     </div>
