@@ -1,0 +1,60 @@
+:root {
+  /* ---- Primary ---- */
+  --scape-yellow: #FFC700;      /* Construction Yellow — rgb(255,199,0) */
+  --scape-yellow-hover: #E6B300;
+  --scape-yellow-press: #CC9F00;
+  --scape-black: #000000;
+  --scape-white: #FFFFFF;
+  --scape-off-white: #F4F2ED;   /* warm paper white used on light layouts */
+
+  /* ---- Neutral grey scale ---- */
+  --grey-950: #0A0A0A;
+  --grey-900: #141414;
+  --grey-800: #232323;
+  --grey-700: #383838;
+  --grey-600: #525252;
+  --grey-500: #6E6E6E;
+  --grey-400: #8C8C8C;
+  --grey-300: #ADADAD;
+  --grey-200: #CACACA;
+  --grey-100: #E4E4E1;
+  --grey-50:  #F5F4F1;
+
+  /* ---- Support colours (photography-supporting, never brand-primary) ---- */
+  --support-moss:    #545C46;  /* muted green */
+  --support-stone:   #B9B2A3;  /* natural stone */
+  --support-concrete:#9A9892;  /* concrete grey */
+  --support-steel:   #5D6470;  /* steel blue-grey */
+  --support-timber:  #8A6240;  /* warm timber */
+
+  /* ---- Semantic aliases ---- */
+  --color-bg-page: var(--scape-black);
+  --color-bg-page-light: var(--scape-off-white);
+  --color-bg-surface: var(--grey-900);
+  --color-bg-surface-raised: var(--grey-800);
+  --color-border-subtle: var(--grey-700);
+  --color-border-strong: var(--grey-500);
+
+  --color-text-primary: var(--scape-white);
+  --color-text-primary-on-light: var(--scape-black);
+  --color-text-secondary: var(--grey-300);
+  --color-text-tertiary: var(--grey-500);
+  --color-text-disabled: var(--grey-600);
+
+  --color-accent: var(--scape-yellow);
+  --color-accent-hover: var(--scape-yellow-hover);
+  --color-accent-press: var(--scape-yellow-press);
+  --color-accent-text: var(--scape-black); /* text/icons sitting ON yellow */
+
+  --color-success: #4C7A52;
+  --color-danger:  #B3462C;
+  --color-focus-ring: var(--scape-yellow);
+
+  /* ---- Editorial palette (2026 rebrand — used by the new-brand pages) ---- */
+  --warm-white: #F8F7F4;
+  --text-ink: #121212;
+  --text-secondary-ed: #666666;
+  --stone: #D8D4CC;
+  --charcoal: #2A2A2A;
+  --brass: #B08D57;
+}

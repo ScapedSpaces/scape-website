@@ -1,0 +1,66 @@
+:root {
+  /* Type scale — px sizes, all on 8pt-friendly line-heights */
+  --text-display-size: 88px;
+  --text-display-lh: 0.98;
+  --text-display-ls: -0.01em;
+  --text-display-weight: 900; /* Black */
+
+  --text-hero-size: 64px;
+  --text-hero-lh: 1.02;
+  --text-hero-ls: -0.005em;
+  --text-hero-weight: 900;
+
+  --text-h1-size: 48px;
+  --text-h1-lh: 1.08;
+  --text-h1-ls: 0em;
+  --text-h1-weight: 700; /* Bold */
+
+  --text-h2-size: 36px;
+  --text-h2-lh: 1.15;
+  --text-h2-ls: 0em;
+  --text-h2-weight: 700;
+
+  --text-h3-size: 28px;
+  --text-h3-lh: 1.2;
+  --text-h3-ls: 0em;
+  --text-h3-weight: 700;
+
+  --text-h4-size: 22px;
+  --text-h4-lh: 1.3;
+  --text-h4-ls: 0em;
+  --text-h4-weight: 700;
+
+  --text-body-lg-size: 20px;
+  --text-body-lg-lh: 1.5;
+  --text-body-lg-weight: 400; /* Regular */
+
+  --text-body-size: 16px;
+  --text-body-lh: 1.6;
+  --text-body-weight: 400;
+
+  --text-caption-size: 13px;
+  --text-caption-lh: 1.4;
+  --text-caption-weight: 400;
+  --text-caption-ls: 0.01em;
+
+  --text-label-size: 13px;
+  --text-label-lh: 1.2;
+  --text-label-weight: 700; /* Bold */
+  --text-label-ls: 0.06em; /* uppercase tracking */
+  --text-label-transform: uppercase;
+
+  --text-button-size: 15px;
+  --text-button-lh: 1;
+  --text-button-weight: 700;
+  --text-button-ls: 0.02em;
+  --text-button-transform: uppercase;
+
+  --text-nav-size: 15px;
+  --text-nav-lh: 1;
+  --text-nav-weight: 350; /* Book */
+  --text-nav-ls: 0.01em;
+
+  --text-quote-size: 28px;
+  --text-quote-lh: 1.4;
+  --text-quote-weight: 350;
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SCAPE — Built for Moments.</title>
+    <script>
+      // GitHub Pages SPA redirect (rafgraph/spa-github-pages).
+      // Turns /projects/boon-scape into /?/projects/boon-scape so GitHub Pages
+      // serves this 404 page, which then rewrites the URL back and lets
+      // react-router take over client-side.
+      var l = window.location;
+      l.replace(
+        l.protocol + "//" + l.hostname + (l.port ? ":" + l.port : "") +
+        l.pathname.split("/").slice(0, 1).join("/") + "/?/" +
+        l.pathname.slice(1).replace(/&/g, "~and~") +
+        (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+        l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

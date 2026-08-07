@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Trial-licensed fonts — not licensed for public distribution.
+# The live site uses Fraunces/Inter instead (see src/styles/tokens/fonts.css).
+# Swap these back in locally once production licences are purchased.
+src/assets/fonts/Canela-*.otf
+src/assets/fonts/SuisseIntl-*.otf
+
+# Claude Code local project settings
+.claude/
