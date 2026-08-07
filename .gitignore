@@ -23,11 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# Trial-licensed fonts — not licensed for public distribution.
-# The live site uses Fraunces/Inter instead (see src/styles/tokens/fonts.css).
-# Swap these back in locally once production licences are purchased.
-src/assets/fonts/Canela-*.otf
-src/assets/fonts/SuisseIntl-*.otf
-
 # Claude Code local project settings
 .claude/

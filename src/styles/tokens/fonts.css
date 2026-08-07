@@ -127,27 +127,11 @@
   font-display: swap;
 }
 
-/* SCAPE — Editorial rebrand (2026) brand typefaces.
-   Canela (editorial) / Suisse Int'l (primary) — licensed via the SCAPE Design System.
-   NOTE: these .otf files are trial cuts pulled from the design system; swap for the
-   production licence before public release (see readme.md in the design system). */
-
-@font-face { font-family: "Canela"; src: url("../../assets/fonts/Canela-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Canela"; src: url("../../assets/fonts/Canela-RegularItalic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Canela"; src: url("../../assets/fonts/Canela-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
-
-@font-face { font-family: "Suisse Intl"; src: url("../../assets/fonts/SuisseIntl-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Suisse Intl"; src: url("../../assets/fonts/SuisseIntl-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Suisse Intl"; src: url("../../assets/fonts/SuisseIntl-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
-
 :root {
   --font-family-display: "Supera Gothic", "Arial Black", sans-serif;
   --font-family-body: "Supera Gothic", -apple-system, "Helvetica Neue", sans-serif;
 
-  /* LIVE SITE FONTS — Fraunces + Inter, properly licensed (SIL OFL), used until
-     production licences for Canela + Suisse Int'l are purchased. Once licensed,
-     swap these two lines back to "Canela" / "Suisse Intl" — the @font-face rules
-     above are left in place for exactly that swap. */
+  /* Editorial rebrand (2026) — Fraunces + Inter, licensed under SIL OFL. */
   --font-family-editorial-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-family-editorial-sans: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Icon } from "../components/Icon";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwlepwal";
 const SERVICES = ["LandScape", "HardScape", "AquaScape", "FireScape", "LightScape"];
 
 const serif = { fontFamily: "var(--font-family-editorial-serif)" };
@@ -56,6 +57,34 @@ export function Quote() {
   const [details, setDetails] = useState("");
   const [contact, setContact] = useState({ name: "", surname: "", email: "", phone: "", suburb: "" });
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+
+  async function handleSubmit() {
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service,
+          details,
+          name: contact.name,
+          surname: contact.surname,
+          email: contact.email,
+          phone: contact.phone,
+          suburb: contact.suburb,
+        }),
+      });
+      if (!res.ok) throw new Error("Submission failed");
+      setSent(true);
+    } catch {
+      setError("Something went wrong sending your request — please try again, or reach out directly using the details on the left.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <div style={{ ...sans, background: "var(--warm-white)", color: "var(--text-ink)" }}>
@@ -205,12 +234,17 @@ export function Quote() {
                     <label style={labelStyle}>Suburb</label>
                     <input style={fieldStyle} value={contact.suburb} onChange={(e) => setContact({ ...contact, suburb: e.target.value })} />
                   </div>
+                  {error && <p style={{ color: "#B3462C", fontSize: 14, margin: 0 }}>{error}</p>}
                   <div style={{ display: "flex", gap: "12px" }}>
-                    <button onClick={() => setStep(1)} style={secondaryBtn}>
+                    <button onClick={() => setStep(1)} style={secondaryBtn} disabled={submitting}>
                       Back
                     </button>
-                    <button onClick={() => setSent(true)} style={primaryBtn}>
-                      Send Request
+                    <button
+                      onClick={handleSubmit}
+                      style={{ ...primaryBtn, opacity: submitting ? 0.6 : 1, cursor: submitting ? "not-allowed" : "pointer" }}
+                      disabled={submitting}
+                    >
+                      {submitting ? "Sending…" : "Send Request"}
                     </button>
                   </div>
                 </div>
