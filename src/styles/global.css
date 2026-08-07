@@ -38,6 +38,24 @@ button {
   font-family: inherit;
 }
 
+.scape-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.scape-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scape-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 img {
   max-width: 100%;
   display: block;

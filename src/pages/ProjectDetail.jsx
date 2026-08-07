@@ -51,6 +51,7 @@ export function ProjectDetail() {
             key={i}
             src={src}
             alt={`${project.name} — photo ${i + 2}`}
+            className="scape-detail-photo"
             style={{
               width: "100%",
               height: i % 2 === 0 ? 640 : 480,
@@ -60,6 +61,15 @@ export function ProjectDetail() {
           />
         ))}
       </section>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .scape-detail-photo {
+            height: auto !important;
+            object-fit: contain !important;
+          }
+        }
+      `}</style>
 
       <section style={{ padding: "0 48px 64px" }}>
         <Link to="/projects" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-secondary-ed)" }}>

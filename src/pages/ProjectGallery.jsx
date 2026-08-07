@@ -40,7 +40,7 @@ export function ProjectGallery() {
         </div>
       </section>
 
-      <section style={{ padding: "64px 48px 120px", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px" }}>
+      <section className="scape-gallery-grid" style={{ padding: "64px 48px 120px", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px" }}>
         {visible.map((p) => (
           <Link
             key={p.slug}
@@ -65,6 +65,14 @@ export function ProjectGallery() {
           </Link>
         ))}
       </section>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .scape-gallery-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

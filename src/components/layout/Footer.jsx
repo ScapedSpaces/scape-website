@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SocialIcon } from "../SocialIcon";
 import logo from "../../assets/logos/scape-logo-white-new.png";
 
 const COLS = [
@@ -29,6 +30,7 @@ const COLS = [
       { label: "Instagram", href: "https://www.instagram.com/scape_spaces/" },
       { label: "LinkedIn", href: "https://www.linkedin.com/company/scapedspaces/" },
       { label: "Pinterest", href: "https://za.pinterest.com/scapedspace/" },
+      { label: "WhatsApp", href: "https://wa.me/27741937539" },
     ],
   },
 ];
@@ -74,7 +76,14 @@ export function Footer() {
                     {i.label}
                   </Link>
                 ) : i.href ? (
-                  <a key={i.label} href={i.href} target="_blank" rel="noopener noreferrer">
+                  <a
+                    key={i.label}
+                    href={i.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
+                  >
+                    <SocialIcon name={i.label} size={15} />
                     {i.label}
                   </a>
                 ) : (

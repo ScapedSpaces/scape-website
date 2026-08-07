@@ -1,7 +1,8 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { getProjectBySlug } from "../data/projects";
 import { materials } from "../data/materials";
+import { useReveal } from "../hooks/useReveal";
 import logoWhite from "../assets/logos/scape-logo-white-new.png";
 
 import lessingHero from "../assets/projects/lessing/hero.jpg";
@@ -38,6 +39,30 @@ const sans = { fontFamily: "var(--font-family-editorial-sans)" };
 export function Homepage() {
   const featured = FEATURED.map((f) => ({ ...getProjectBySlug(f.slug), tags: f.tags }));
 
+  const heroParallaxRef = useRef(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        if (heroParallaxRef.current) {
+          heroParallaxRef.current.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+        }
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const heroTitleReveal = useReveal();
+  const philosophyReveal = useReveal();
+  const quoteReveal = useReveal();
+  const momentsReveal = useReveal();
+  const ctaReveal = useReveal();
+
   return (
     <div style={{ ...sans, background: "var(--warm-white)", color: "var(--text-ink)" }}>
       {/* 01 — Hero */}
@@ -52,15 +77,27 @@ export function Homepage() {
         }}
       >
         <div
+          ref={heroParallaxRef}
           style={{
             position: "absolute",
-            inset: 0,
-            backgroundImage: `url(${lessingHero})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            animation: "scape-kenburns 24s ease-in-out infinite alternate",
+            top: "-12%",
+            left: 0,
+            right: 0,
+            height: "124%",
+            willChange: "transform",
           }}
-        />
+        >
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage: `url(${lessingHero})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              animation: "scape-kenburns 24s ease-in-out infinite alternate",
+            }}
+          />
+        </div>
         <div
           style={{
             position: "absolute",
@@ -70,6 +107,8 @@ export function Homepage() {
         />
         <div style={{ position: "relative", padding: "0 64px 120px", maxWidth: 760 }}>
           <h1
+            ref={heroTitleReveal}
+            className="scape-reveal"
             style={{
               ...serif,
               color: "var(--warm-white)",
@@ -126,16 +165,27 @@ export function Homepage() {
       </section>
 
       {/* 02 — Editorial split */}
-      <section id="philosophy" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr" }}>
-        <img src={simonovaDims} alt="SCAPE — outdoor architecture" style={{ width: "100%", height: 640, objectFit: "cover" }} />
+      <section id="philosophy" className="scape-philosophy-section" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr" }}>
+        <img
+          src={simonovaDims}
+          alt="SCAPE — outdoor architecture"
+          className="scape-philosophy-img-desktop"
+          style={{ width: "100%", height: 640, objectFit: "cover" }}
+        />
         <div style={{ background: "var(--warm-white)", padding: "80px 64px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em", marginBottom: 24 }}>02</span>
-          <h2 style={{ ...serif, fontSize: "clamp(32px, 3vw, 44px)", lineHeight: 1.15, fontWeight: 500, margin: "0 0 24px" }}>
+          <h2 ref={philosophyReveal} className="scape-reveal" style={{ ...serif, fontSize: "clamp(32px, 3vw, 44px)", lineHeight: 1.15, fontWeight: 500, margin: "0 0 24px" }}>
             Outdoor Architecture.
             <br />
             Not Landscaping.
           </h2>
           <div style={{ width: 40, height: 1, background: "var(--scape-yellow)", marginBottom: 24 }} />
+          <img
+            src={simonovaDims}
+            alt="SCAPE — outdoor architecture"
+            className="scape-philosophy-img-mobile"
+            style={{ width: "100%", objectFit: "cover" }}
+          />
           <p style={{ fontSize: 15, color: "var(--text-ink)", margin: "0 0 16px" }}>Every project begins with one question.</p>
           <p style={{ ...serif, fontStyle: "italic", fontSize: 17, color: "var(--text-ink)", margin: "0 0 16px" }}>How do you want to live?</p>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--text-secondary-ed)", maxWidth: 400, margin: 0 }}>
@@ -151,6 +201,8 @@ export function Homepage() {
       {/* 03 — Large centered quote */}
       <section style={{ background: "var(--charcoal)", padding: "140px 48px", textAlign: "center" }}>
         <p
+          ref={quoteReveal}
+          className="scape-reveal"
           style={{
             ...serif,
             color: "var(--warm-white)",
@@ -198,9 +250,9 @@ export function Homepage() {
       </section>
 
       {/* 05 — Built for Moments */}
-      <section style={{ background: "var(--text-ink)", display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+      <section className="scape-moments-section" style={{ background: "var(--text-ink)", display: "grid", gridTemplateColumns: "1fr 1fr" }}>
         <div style={{ padding: "120px 64px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <h2 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 4vw, 56px)", lineHeight: 1.05, fontWeight: 500, margin: "0 0 16px" }}>
+          <h2 ref={momentsReveal} className="scape-reveal" style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 4vw, 56px)", lineHeight: 1.05, fontWeight: 500, margin: "0 0 16px" }}>
             Built for
             <br />
             Moments.
@@ -214,23 +266,23 @@ export function Homepage() {
             ))}
           </div>
         </div>
-        <img src={wentworthGreenWall} alt="Golden hour, SCAPE" style={{ width: "100%", height: "100%", minHeight: 480, objectFit: "cover" }} />
+        <img src={wentworthGreenWall} alt="Golden hour, SCAPE" className="scape-moments-img" style={{ width: "100%", height: "100%", minHeight: 480, objectFit: "cover" }} />
       </section>
 
       {/* 06 — Process */}
       <section id="process" style={{ background: "var(--warm-white)", padding: "80px 48px 64px" }}>
         <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>04&nbsp;&nbsp;THE PROCESS</span>
-        <div style={{ display: "flex", alignItems: "flex-start", marginTop: 40 }}>
+        <div className="scape-process-row">
           {PROCESS.map((step, i) => (
             <Fragment key={step.n}>
-              <div style={{ flex: "0 0 auto", minWidth: 160 }}>
+              <div className="scape-process-step">
                 <span style={{ ...serif, fontSize: 32, color: "var(--text-secondary-ed)" }}>{step.n}</span>
                 <div style={{ height: 2, background: "var(--scape-yellow)", width: "60%", margin: "16px 0" }} />
                 <h4 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 6px" }}>{step.title}</h4>
-                <p style={{ fontSize: 13, color: "var(--text-secondary-ed)", lineHeight: 1.5, margin: 0, maxWidth: 150 }}>{step.desc}</p>
+                <p className="scape-process-desc" style={{ fontSize: 13, color: "var(--text-secondary-ed)", lineHeight: 1.5, margin: 0, maxWidth: 150 }}>{step.desc}</p>
               </div>
               {i < PROCESS.length - 1 && (
-                <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 12 }}>
+                <div className="scape-process-arrow" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 12 }}>
                   <span style={{ color: "var(--text-secondary-ed)", fontSize: 16 }}>→</span>
                 </div>
               )}
@@ -270,7 +322,7 @@ export function Homepage() {
         />
         <div style={{ position: "absolute", inset: 0, background: "rgba(18,18,18,0.72)" }} />
         <div style={{ position: "relative" }}>
-          <h2 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "0 0 16px" }}>
+          <h2 ref={ctaReveal} className="scape-reveal" style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "0 0 16px" }}>
             Ready to Escape?
           </h2>
           <p style={{ color: "rgba(248,247,244,0.8)", fontSize: 16, margin: "0 0 40px" }}>
@@ -314,7 +366,55 @@ export function Homepage() {
           flex: 1;
         }
 
+        .scape-process-row {
+          display: flex;
+          align-items: flex-start;
+          margin-top: 40px;
+        }
+        .scape-process-step {
+          flex: 0 0 auto;
+          min-width: 160px;
+        }
+
+        .scape-philosophy-img-mobile {
+          display: none;
+        }
+
         @media (max-width: 640px) {
+          .scape-process-row {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 32px;
+          }
+          .scape-process-step {
+            min-width: 0;
+          }
+          .scape-process-desc {
+            max-width: none !important;
+          }
+          .scape-process-arrow {
+            display: none;
+          }
+
+          .scape-philosophy-section {
+            grid-template-columns: 1fr !important;
+          }
+          .scape-philosophy-img-desktop {
+            display: none;
+          }
+          .scape-philosophy-img-mobile {
+            display: block;
+            height: 220px;
+            margin-bottom: 24px;
+          }
+
+          .scape-moments-section {
+            grid-template-columns: 1fr !important;
+          }
+          .scape-moments-img {
+            min-height: 280px !important;
+          }
+
           .scape-featured-grid {
             display: flex;
             overflow-x: auto;

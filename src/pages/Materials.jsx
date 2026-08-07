@@ -12,15 +12,57 @@ export function Materials() {
         <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 40px", maxWidth: 640 }}>
           The palette we build with.
         </h1>
-        <div style={{ display: "flex", gap: "16px" }}>
+        <div className="scape-materials-toprow">
           {materials.map((m) => (
-            <a key={m.slug} href={`#${m.slug}`} style={{ flex: 1 }}>
-              <img src={m.image} alt={m.name} style={{ width: "100%", height: 200, objectFit: "cover", marginBottom: 12 }} />
+            <a key={m.slug} href={`#${m.slug}`} className="scape-materials-toprow-item">
+              <div className="scape-materials-toprow-imgwrap">
+                <img src={m.image} alt={m.name} />
+              </div>
               <span style={{ fontSize: 13, color: "var(--warm-white)" }}>{m.name}</span>
             </a>
           ))}
         </div>
       </section>
+
+      <style>{`
+        .scape-materials-toprow {
+          display: flex;
+          gap: 16px;
+        }
+        .scape-materials-toprow-item {
+          flex: 1;
+        }
+        .scape-materials-toprow-imgwrap {
+          width: 100%;
+          height: 200px;
+          overflow: hidden;
+          margin-bottom: 12px;
+        }
+        .scape-materials-toprow-imgwrap img {
+          display: block;
+          width: 108%;
+          height: 108%;
+          object-fit: cover;
+          margin: -4%;
+        }
+
+        @media (max-width: 640px) {
+          .scape-materials-toprow {
+            overflow-x: auto;
+            gap: 16px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+          }
+          .scape-materials-toprow-item {
+            flex: 0 0 140px;
+            scroll-snap-align: start;
+          }
+          .scape-materials-toprow-imgwrap {
+            height: 140px;
+          }
+        }
+      `}</style>
 
       <section style={{ padding: "96px 48px 120px", display: "flex", flexDirection: "column", gap: "80px" }}>
         {materials.map((m, i) => (

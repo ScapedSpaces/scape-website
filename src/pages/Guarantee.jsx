@@ -26,7 +26,7 @@ export function Guarantee() {
         </p>
       </section>
 
-      <section style={{ padding: "96px 48px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", maxWidth: 1100, margin: "0 auto" }}>
+      <section className="scape-guarantee-grid" style={{ padding: "96px 48px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", maxWidth: 1100, margin: "0 auto" }}>
         <div>
           <h2 style={{ ...serif, fontSize: 28, fontWeight: 500, margin: "0 0 16px" }}>Workmanship</h2>
           <div style={{ width: 40, height: 1, background: "var(--scape-yellow)", marginBottom: 16 }} />
@@ -49,6 +49,15 @@ export function Guarantee() {
           </p>
         </div>
       </section>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .scape-guarantee-grid {
+            grid-template-columns: 1fr !important;
+            gap: 48px !important;
+          }
+        }
+      `}</style>
 
       <section style={{ background: "var(--text-ink)", padding: "96px 48px", textAlign: "center" }}>
         <span style={{ color: "var(--text-secondary-ed)", fontSize: 12, letterSpacing: "0.08em" }}>WHAT WE STAND BY</span>

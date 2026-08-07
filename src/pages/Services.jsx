@@ -89,7 +89,7 @@ export function Services() {
           one outdoor space.
         </h1>
 
-        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
+        <div className="scape-services-icons" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
           {SERVICES.map((s) => (
             <a key={s.slug} href={`#${s.slug}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", maxWidth: 140, textAlign: "center" }}>
               <EditorialIcon name={s.icon} color="var(--scape-yellow)" />
@@ -101,6 +101,27 @@ export function Services() {
           ))}
         </div>
       </section>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .scape-services-icons {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr);
+            row-gap: 32px;
+            column-gap: 16px;
+          }
+          .scape-services-icons > a {
+            max-width: none !important;
+          }
+          .scape-services-icons svg {
+            width: 26px;
+            height: 26px;
+          }
+          .scape-services-icons span {
+            font-size: 11px !important;
+          }
+        }
+      `}</style>
 
       {SERVICES.map((s) => (
         <section key={s.slug} id={s.slug} style={{ scrollMarginTop: 100 }}>

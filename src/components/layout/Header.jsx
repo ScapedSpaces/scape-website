@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { SocialIcon } from "../SocialIcon";
 import logo from "../../assets/logos/scape-logo-white-new.png";
 
 const LINKS = [
@@ -23,6 +24,7 @@ const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/scape_spaces/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/scapedspaces/" },
   { label: "Pinterest", href: "https://za.pinterest.com/scapedspace/" },
+  { label: "WhatsApp", href: "https://wa.me/27741937539" },
 ];
 
 function isLinkActive(pathname, to) {
@@ -116,6 +118,16 @@ export function Header() {
             display: none !important;
           }
         }
+
+        @media (max-width: 640px) {
+          .mobile-menu-link {
+            font-size: clamp(22px, 7vw, 32px) !important;
+          }
+          .mobile-menu-socials {
+            flex-direction: column;
+            row-gap: 14px;
+          }
+        }
       `}</style>
 
       {open && (
@@ -163,6 +175,7 @@ export function Header() {
                   key={l.label}
                   to={l.to}
                   onClick={() => setOpen(false)}
+                  className="mobile-menu-link"
                   style={{
                     fontFamily: "var(--font-family-editorial-serif)",
                     fontSize: "clamp(32px, 6vw, 56px)",
@@ -176,15 +189,24 @@ export function Header() {
             })}
           </div>
 
-          <div style={{ display: "flex", gap: "24px", padding: "0 48px 48px" }}>
+          <div className="mobile-menu-socials" style={{ display: "flex", flexWrap: "wrap", rowGap: "16px", columnGap: "24px", padding: "0 48px 48px" }}>
             {SOCIALS.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "rgba(248,247,244,0.6)" }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  fontSize: 12,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  color: "rgba(248,247,244,0.6)",
+                }}
               >
+                <SocialIcon name={s.label} size={15} />
                 {s.label}
               </a>
             ))}

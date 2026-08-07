@@ -54,7 +54,7 @@ export const projects = [
     slug: "wentworth-scape",
     name: "Wentworth Scape",
     location: "Wentworth, Durbanville",
-    categories: ["LightScape", "HardScape", "AquaScape"],
+    categories: ["LightScape", "HardScape", "AquaScape", "LandScape"],
     image: wentworthPatio,
     description:
       "A composite deck and louvre pergola turned an unused side yard into the family's main gathering space. A living wall of potted plants and layered feature lighting carry the space from afternoon into evening.",
