@@ -23,7 +23,7 @@ body,
 }
 
 body {
-  background: var(--scape-white);
+  background: var(--charcoal);
   color: var(--scape-black);
   font-family: var(--font-family-body);
   -webkit-font-smoothing: antialiased;

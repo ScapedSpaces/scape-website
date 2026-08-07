@@ -13,18 +13,20 @@ import { Quote } from "./pages/Quote";
 function App() {
   return (
     <BrowserRouter>
-      <Header />
-      <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/projects" element={<ProjectGallery />} />
-        <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route path="/materials" element={<Materials />} />
-        <Route path="/about" element={<Company />} />
-        <Route path="/guarantee" element={<Guarantee />} />
-        <Route path="/contact" element={<Quote />} />
-      </Routes>
-      <Footer />
+      <div style={{ position: "relative", maxWidth: 1600, margin: "0 auto" }}>
+        <Header />
+        <Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<ProjectGallery />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/materials" element={<Materials />} />
+          <Route path="/about" element={<Company />} />
+          <Route path="/guarantee" element={<Guarantee />} />
+          <Route path="/contact" element={<Quote />} />
+        </Routes>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
