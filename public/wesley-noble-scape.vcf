@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Noble;Wesley;;;
+FN:Wesley Noble
+ORG:SCAPE
+TITLE:Founder
+TEL;TYPE=CELL,VOICE:+27741937539
+EMAIL;TYPE=INTERNET:wesley@scaped.co.za
+URL:https://www.scaped.co.za
+item1.URL:https://www.instagram.com/scape_spaces/
+item1.X-ABLabel:Instagram
+END:VCARD

@@ -16,6 +16,8 @@ import {
   User,
   ChevronLeft,
   ChevronRight,
+  Globe,
+  UserPlus,
 } from "lucide-react";
 
 const ICONS = {
@@ -36,6 +38,8 @@ const ICONS = {
   user: User,
   "chevron-left": ChevronLeft,
   "chevron-right": ChevronRight,
+  globe: Globe,
+  "user-plus": UserPlus,
 };
 
 export function Icon({ name, size = 20, color, strokeWidth = 1.5 }) {
