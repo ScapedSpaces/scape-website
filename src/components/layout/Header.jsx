@@ -1,18 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SocialIcon } from "../SocialIcon";
 import logo from "../../assets/logos/scape-logo-white-new.png";
 
 const LINKS = [
-  { label: "Home", to: "/" },
   { label: "Projects", to: "/projects" },
+  { label: "Decking", to: "/decking" },
+  { label: "Pergolas", to: "/pergolas" },
+  { label: "Lighting", to: "/lighting" },
+  { label: "Products", to: "/products" },
   { label: "Services", to: "/services" },
 ];
 
 const MENU_LINKS = [
   { label: "Home", to: "/" },
-  { label: "Projects", to: "/projects" },
-  { label: "Services", to: "/services" },
+  ...LINKS,
   { label: "Materials", to: "/materials" },
   { label: "Guarantee", to: "/guarantee" },
   { label: "Company", to: "/about" },
@@ -35,177 +37,73 @@ export function Header() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
+  // The menu is a full-screen overlay: close it on Escape and stop the page scrolling behind it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <>
-      <header
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 10,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "28px 48px",
-          fontFamily: "var(--font-family-editorial-sans)",
-        }}
-      >
-        <Link to="/" style={{ flexShrink: 0 }}>
-          <img src={logo} alt="SCAPE — Outdoor Living Spaces" style={{ height: "90px", width: "auto", maxWidth: "none", marginLeft: "-34px" }} />
+      <header className="sx-header">
+        <Link to="/" className="sx-header__logo" aria-label="SCAPE — home">
+          <img src={logo} alt="SCAPE — Outdoor Living Spaces" />
         </Link>
-        <nav className="header-nav-links" style={{ display: "flex", gap: "36px" }}>
-          {LINKS.map((l) => {
-            const isActive = isLinkActive(pathname, l.to);
-            return (
-              <Link
-                key={l.label}
-                to={l.to}
-                style={{
-                  fontSize: 12,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: isActive ? "var(--scape-yellow)" : "rgba(248,247,244,0.85)",
-                  paddingBottom: 4,
-                  borderBottom: isActive ? "1px solid var(--scape-yellow)" : "1px solid transparent",
-                }}
-              >
-                {l.label}
-              </Link>
-            );
-          })}
+        <nav className="sx-nav" aria-label="Main">
+          {LINKS.map((l) => (
+            <Link key={l.label} to={l.to} className={isLinkActive(pathname, l.to) ? "is-active" : undefined}>
+              {l.label}
+            </Link>
+          ))}
         </nav>
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-          <Link
-            to="/contact"
-            className="header-contact-btn"
-            style={{
-              border: "1px solid rgba(248,247,244,0.5)",
-              color: "var(--warm-white)",
-              padding: "10px 20px",
-              fontSize: 12,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-            }}
-          >
-            Contact
+        <div className="sx-header__tools">
+          <Link to="/contact" className="sx-header__cta">
+            Get a quote
           </Link>
-          <button
-            aria-label="Open menu"
-            onClick={() => setOpen(true)}
-            style={{
-              width: 40,
-              height: 40,
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "transparent",
-              border: "1px solid rgba(248,247,244,0.5)",
-              cursor: "pointer",
-            }}
-          >
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <button type="button" className="sx-iconbtn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
               <path d="M0 1h16M0 6h16M0 11h16" stroke="var(--warm-white)" strokeWidth="1" />
             </svg>
           </button>
         </div>
       </header>
 
-      <style>{`
-        @media (max-width: 768px) {
-          .header-nav-links,
-          .header-contact-btn {
-            display: none !important;
-          }
-        }
-
-        @media (max-width: 640px) {
-          .mobile-menu-link {
-            font-size: clamp(22px, 7vw, 32px) !important;
-          }
-          .mobile-menu-socials {
-            flex-direction: column;
-            row-gap: 14px;
-          }
-        }
-      `}</style>
-
       {open && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 100,
-            background: "var(--charcoal)",
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "28px 48px" }}>
-            <img
-              src={logo}
-              alt="SCAPE — Outdoor Living Spaces"
-              style={{ height: "90px", width: "auto", maxWidth: "none", marginLeft: "-34px", flexShrink: 0 }}
-            />
-            <button
-              aria-label="Close menu"
-              onClick={() => setOpen(false)}
-              style={{
-                width: 40,
-                height: 40,
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "transparent",
-                border: "1px solid rgba(248,247,244,0.5)",
-                cursor: "pointer",
-              }}
-            >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <div className="sx-menu" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="sx-menu__top">
+            <Link to="/" className="sx-header__logo" aria-label="SCAPE — home" onClick={() => setOpen(false)}>
+              <img src={logo} alt="" />
+            </Link>
+            <button type="button" className="sx-iconbtn" aria-label="Close menu" onClick={() => setOpen(false)}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M1 1l14 14M15 1L1 15" stroke="var(--warm-white)" strokeWidth="1" />
               </svg>
             </button>
           </div>
 
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 48px", gap: "20px" }}>
-            {MENU_LINKS.map((l) => {
-              const isActive = isLinkActive(pathname, l.to);
-              return (
-                <Link
-                  key={l.label}
-                  to={l.to}
-                  onClick={() => setOpen(false)}
-                  className="mobile-menu-link"
-                  style={{
-                    fontFamily: "var(--font-family-editorial-serif)",
-                    fontSize: "clamp(32px, 6vw, 56px)",
-                    fontWeight: 500,
-                    color: isActive ? "var(--scape-yellow)" : "var(--warm-white)",
-                  }}
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="mobile-menu-socials" style={{ display: "flex", flexWrap: "wrap", rowGap: "16px", columnGap: "24px", padding: "0 48px 48px" }}>
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  fontSize: 12,
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  color: "rgba(248,247,244,0.6)",
-                }}
+          <nav className="sx-menu__links" aria-label="Site">
+            {MENU_LINKS.map((l) => (
+              <Link
+                key={l.label}
+                to={l.to}
+                className={isLinkActive(pathname, l.to) ? "is-active" : undefined}
+                onClick={() => setOpen(false)}
               >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="sx-menu__socials">
+            {SOCIALS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
                 <SocialIcon name={s.label} size={15} />
                 {s.label}
               </a>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Icon } from "../components/Icon";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwlepwal";
@@ -52,9 +53,12 @@ const secondaryBtn = {
 };
 
 export function Quote() {
+  // Pages like /decking link here with ?service=HardScape&details=… so the enquiry arrives pre-filled.
+  const [params] = useSearchParams();
+  const prefillService = params.get("service");
   const [step, setStep] = useState(1);
-  const [service, setService] = useState(null);
-  const [details, setDetails] = useState("");
+  const [service, setService] = useState(SERVICES.includes(prefillService) ? prefillService : null);
+  const [details, setDetails] = useState(params.get("details") || "");
   const [contact, setContact] = useState({ name: "", surname: "", email: "", phone: "", suburb: "" });
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -88,7 +92,7 @@ export function Quote() {
 
   return (
     <div style={{ ...sans, background: "var(--warm-white)", color: "var(--text-ink)" }}>
-      <section style={{ background: "var(--charcoal)", padding: "180px 48px 80px" }}>
+      <section style={{ background: "var(--charcoal)", padding: "180px var(--edge) 80px" }}>
         <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>CONTACT</span>
         <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 24px", maxWidth: 640 }}>
           Let's build your escape.
@@ -98,7 +102,7 @@ export function Quote() {
         </p>
       </section>
 
-      <section style={{ padding: "80px 48px", display: "flex", justifyContent: "flex-start", gap: "80px", flexWrap: "wrap" }}>
+      <section style={{ padding: "80px var(--edge)", display: "flex", justifyContent: "flex-start", gap: "80px", flexWrap: "wrap" }}>
         <div style={{ maxWidth: "280px", width: "100%" }}>
           <p style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 24px" }}>
             Talk to us directly

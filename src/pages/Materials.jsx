@@ -1,17 +1,23 @@
 import { Link } from "react-router-dom";
 import { materials } from "../data/materials";
+import { materialPartners } from "../data/services";
+import { useHeroScrollFade } from "../hooks/useHeroScrollFade";
 
 const serif = { fontFamily: "var(--font-family-editorial-serif)" };
 const sans = { fontFamily: "var(--font-family-editorial-sans)" };
 
 export function Materials() {
+  const heroFade = useHeroScrollFade();
+
   return (
     <div style={{ ...sans, background: "var(--warm-white)", color: "var(--text-ink)" }}>
-      <section style={{ background: "var(--charcoal)", padding: "180px 48px 64px" }}>
-        <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>MATERIALS</span>
-        <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 40px", maxWidth: 640 }}>
-          The palette we build with.
-        </h1>
+      <section style={{ background: "var(--charcoal)", padding: "180px var(--edge) 64px" }}>
+        <div ref={heroFade}>
+          <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>MATERIALS</span>
+          <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 40px", maxWidth: 640 }}>
+            The palette we build with.
+          </h1>
+        </div>
         <div className="scape-materials-toprow">
           {materials.map((m) => (
             <a key={m.slug} href={`#${m.slug}`} className="scape-materials-toprow-item">
@@ -61,10 +67,13 @@ export function Materials() {
           .scape-materials-toprow-imgwrap {
             height: 140px;
           }
+          .scape-partners-grid {
+            grid-template-columns: 1fr !important;
+          }
         }
       `}</style>
 
-      <section style={{ padding: "96px 48px 120px", display: "flex", flexDirection: "column", gap: "80px" }}>
+      <section style={{ padding: "96px var(--edge) 120px", display: "flex", flexDirection: "column", gap: "80px" }}>
         {materials.map((m, i) => (
           <div key={m.name} id={m.slug} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px", alignItems: "center", scrollMarginTop: 100 }}>
             {i % 2 === 0 ? (
@@ -90,7 +99,34 @@ export function Materials() {
         ))}
       </section>
 
-      <section style={{ background: "var(--charcoal)", padding: "120px 48px", textAlign: "center" }}>
+      <section style={{ padding: "96px var(--edge)", background: "var(--warm-white)" }}>
+        <div style={{ textAlign: "center", marginBottom: 56 }}>
+          <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            Material Partners
+          </span>
+          <h2 style={{ ...serif, fontSize: "clamp(28px, 3.5vw, 42px)", fontWeight: 500, margin: "16px 0 0" }}>
+            Who we build with.
+          </h2>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 48, maxWidth: 900, margin: "0 auto" }} className="scape-partners-grid">
+          {Object.values(materialPartners).map((p) => (
+            <div key={p.name} style={{ border: "1px solid var(--stone)", padding: "40px 32px", textAlign: "center" }}>
+              <h3 style={{ ...serif, fontSize: 26, fontWeight: 500, margin: "0 0 16px" }}>{p.name}</h3>
+              <p style={{ fontSize: 14, color: "var(--text-secondary-ed)", lineHeight: 1.7, margin: "0 0 20px" }}>{p.blurb}</p>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-ink)", borderBottom: "1px solid var(--text-ink)" }}
+              >
+                Visit {p.name} →
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ background: "var(--charcoal)", padding: "120px var(--edge)", textAlign: "center" }}>
         <h2 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 500, margin: "0 0 32px" }}>
           Ready to build with us?
         </h2>

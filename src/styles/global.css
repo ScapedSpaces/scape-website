@@ -1,13 +1,16 @@
-@import "@fontsource/fraunces/400.css";
-@import "@fontsource/fraunces/500.css";
-@import "@fontsource/fraunces/400-italic.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/700.css";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/500.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/archivo/900.css";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/newsreader/400-italic.css";
+@import "@fontsource/newsreader/500-italic.css";
 @import "./tokens/fonts.css";
 @import "./tokens/colors.css";
 @import "./tokens/spacing.css";
 @import "./tokens/typography.css";
+@import "./site.css";
 
 *,
 *::before,
@@ -59,4 +62,148 @@ button {
 img {
   max-width: 100%;
   display: block;
+}
+
+/* Card media: parallax on scroll (--parallax-y, set via useCardParallax) + zoom on hover */
+.scape-card-media {
+  position: relative;
+  overflow: hidden;
+}
+.scape-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12) translateY(var(--parallax-y, 0px));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scape-card:hover .scape-card-media img {
+  transform: scale(1.22) translateY(var(--parallax-y, 0px));
+}
+.scape-card-info {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scape-card:hover .scape-card-info {
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scape-card-media img,
+  .scape-card-info {
+    transition: none;
+  }
+  .scape-card-media img {
+    transform: none !important;
+  }
+}
+
+/* Page transitions (progressive enhancement — no-op where unsupported) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Portrait project videos */
+.scape-video {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 420px;
+}
+.scape-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--charcoal);
+}
+.scape-video button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 14px;
+  border: 1px solid rgba(248, 247, 244, 0.6);
+  background: rgba(18, 18, 18, 0.55);
+  color: var(--warm-white);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.scape-videos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 24px 96px;
+}
+.scape-motion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 48px clamp(32px, 7vw, 112px);
+}
+.scape-motion > div {
+  max-width: 440px;
+}
+
+/* Before and after */
+.scape-compare {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding: 0 48px 96px;
+}
+.scape-compare figure {
+  margin: 0;
+}
+.scape-compare img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.scape-compare figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary-ed);
+}
+@media (max-width: 640px) {
+  .scape-compare {
+    grid-template-columns: 1fr;
+    padding: 0 24px 64px;
+  }
+}
+
+/* Project gallery: wide photos run full width, tall photos sit side by side */
+.scape-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 48px 120px;
+}
+.scape-detail-photo {
+  width: 100%;
+  height: 640px;
+  object-fit: cover;
+}
+.scape-detail-photo.is-portrait {
+  width: calc(50% - 12px);
+  max-width: 620px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+@media (max-width: 640px) {
+  .scape-gallery {
+    padding: 0 24px 64px;
+  }
+  .scape-detail-photo,
+  .scape-detail-photo.is-portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
 }

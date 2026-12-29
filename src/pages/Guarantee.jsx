@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useHeroScrollFade } from "../hooks/useHeroScrollFade";
 
 const serif = { fontFamily: "var(--font-family-editorial-serif)" };
 const sans = { fontFamily: "var(--font-family-editorial-sans)" };
@@ -14,19 +15,23 @@ const NOT_COVERED = [
 ];
 
 export function Guarantee() {
+  const heroFade = useHeroScrollFade();
+
   return (
     <div style={{ ...sans, background: "var(--warm-white)", color: "var(--text-ink)" }}>
-      <section style={{ background: "var(--charcoal)", padding: "180px 48px 80px" }}>
-        <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>GUARANTEE</span>
-        <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 24px", maxWidth: 640 }}>
-          Built to be enjoyed for years to come.
-        </h1>
-        <p style={{ color: "rgba(248,247,244,0.75)", fontSize: 16, lineHeight: 1.7, maxWidth: 560, margin: 0 }}>
-          At SCAPE, we take pride in crafting outdoor spaces that are built with intention, precision, and longevity in mind.
-        </p>
+      <section style={{ background: "var(--charcoal)", padding: "180px var(--edge) 80px" }}>
+        <div ref={heroFade}>
+          <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>GUARANTEE</span>
+          <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 24px", maxWidth: 640 }}>
+            Built to be enjoyed for years to come.
+          </h1>
+          <p style={{ color: "rgba(248,247,244,0.75)", fontSize: 16, lineHeight: 1.7, maxWidth: 560, margin: 0 }}>
+            At SCAPE, we take pride in crafting outdoor spaces that are built with intention, precision, and longevity in mind.
+          </p>
+        </div>
       </section>
 
-      <section className="scape-guarantee-grid" style={{ padding: "96px 48px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", maxWidth: 1100, margin: "0 auto" }}>
+      <section className="scape-guarantee-grid" style={{ padding: "96px var(--gutter)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", maxWidth: 1100, margin: "0 auto" }}>
         <div>
           <h2 style={{ ...serif, fontSize: 28, fontWeight: 500, margin: "0 0 16px" }}>Workmanship</h2>
           <div style={{ width: 40, height: 1, background: "var(--scape-yellow)", marginBottom: 16 }} />
@@ -59,7 +64,7 @@ export function Guarantee() {
         }
       `}</style>
 
-      <section style={{ background: "var(--text-ink)", padding: "96px 48px", textAlign: "center" }}>
+      <section style={{ background: "var(--text-ink)", padding: "96px var(--edge)", textAlign: "center" }}>
         <span style={{ color: "var(--text-secondary-ed)", fontSize: 12, letterSpacing: "0.08em" }}>WHAT WE STAND BY</span>
         <div style={{ display: "flex", justifyContent: "center", gap: "64px", marginTop: 40, flexWrap: "wrap" }}>
           {STANDARDS.map((s) => (
@@ -73,7 +78,7 @@ export function Guarantee() {
         </p>
       </section>
 
-      <section style={{ padding: "96px 48px", maxWidth: 720, margin: "0 auto" }}>
+      <section style={{ padding: "96px var(--gutter)", maxWidth: 720, margin: "0 auto" }}>
         <h2 style={{ ...serif, fontSize: 24, fontWeight: 500, margin: "0 0 16px" }}>What's not covered</h2>
         <div style={{ width: 40, height: 1, background: "var(--scape-yellow)", marginBottom: 24 }} />
         <p style={{ fontSize: 15, color: "var(--text-secondary-ed)", lineHeight: 1.7, margin: "0 0 24px" }}>
@@ -89,7 +94,7 @@ export function Guarantee() {
         </div>
       </section>
 
-      <section style={{ background: "var(--charcoal)", padding: "120px 48px", textAlign: "center" }}>
+      <section style={{ background: "var(--charcoal)", padding: "120px var(--edge)", textAlign: "center" }}>
         <h2 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(26px, 3.5vw, 38px)", fontWeight: 500, lineHeight: 1.4, margin: "0 0 16px", maxWidth: 620, marginLeft: "auto", marginRight: "auto" }}>
           Should anything arise within the guarantee period, we'll review and, where applicable, take care of it with the
           same level of attention and pride that went into building your space.

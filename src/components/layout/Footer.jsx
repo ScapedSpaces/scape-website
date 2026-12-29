@@ -4,7 +4,17 @@ import logo from "../../assets/logos/scape-logo-white-new.png";
 
 const COLS = [
   {
+    title: "Build",
+    items: [
+      { label: "Composite decking", to: "/decking" },
+      { label: "Pergolas", to: "/pergolas" },
+      { label: "Lighting", to: "/lighting" },
+      { label: "The Eva-Last range", to: "/products" },
+    ],
+  },
+  {
     title: "Services",
+    to: "/services",
     items: [
       { label: "LandScape", to: "/services" },
       { label: "HardScape", to: "/services" },
@@ -37,64 +47,38 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer
-      style={{
-        background: "var(--charcoal)",
-        color: "rgba(248,247,244,0.55)",
-        padding: "72px 48px 32px",
-        fontFamily: "var(--font-family-editorial-sans)",
-      }}
-    >
-      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "48px", marginBottom: "56px" }}>
-        <div>
-          <img
-            src={logo}
-            alt="SCAPE"
-            style={{ height: "84px", width: "auto", maxWidth: "none", marginLeft: "-32px", marginBottom: "20px" }}
-          />
-          <p style={{ maxWidth: "260px", fontSize: "13px", lineHeight: 1.7 }}>
-            SCAPE creates outdoor architecture for modern living.
+    <footer className="sx-footer">
+      <div className="sx-footer__grid">
+        <div className="sx-footer__brand">
+          <img src={logo} alt="SCAPE" />
+          <p>SCAPE creates outdoor architecture for modern living.</p>
+          <p>
+            <a href="tel:+27741937539">074 193 7539</a>
+            <br />
+            <a href="mailto:wesley@scaped.co.za">wesley@scaped.co.za</a>
           </p>
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
-            <h5
-              style={{
-                color: "var(--warm-white)",
-                fontSize: "12px",
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                marginBottom: "18px",
-              }}
-            >
-              {c.to ? <Link to={c.to}>{c.title}</Link> : c.title}
-            </h5>
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "13px" }}>
+            <h5>{c.to ? <Link to={c.to}>{c.title}</Link> : c.title}</h5>
+            <div className="sx-footer__links">
               {c.items.map((i) =>
                 i.to ? (
                   <Link key={i.label} to={i.to}>
                     {i.label}
                   </Link>
-                ) : i.href ? (
-                  <a
-                    key={i.label}
-                    href={i.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
-                  >
+                ) : (
+                  <a key={i.label} href={i.href} target="_blank" rel="noopener noreferrer">
                     <SocialIcon name={i.label} size={15} />
                     {i.label}
                   </a>
-                ) : (
-                  <span key={i.label}>{i.label}</span>
                 )
               )}
             </div>
           </div>
         ))}
       </div>
-      <div style={{ borderTop: "1px solid rgba(248,247,244,0.12)", paddingTop: "24px", fontSize: "11px" }}>
+      <div className="sx-footer__legal">
         © 2026 SCAPE. Proudly part of{" "}
         <a href="https://www.nobleconstellation.com" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
           Noble Constellation

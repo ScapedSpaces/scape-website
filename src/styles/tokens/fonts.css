@@ -131,7 +131,7 @@
   --font-family-display: "Supera Gothic", "Arial Black", sans-serif;
   --font-family-body: "Supera Gothic", -apple-system, "Helvetica Neue", sans-serif;
 
-  /* Editorial rebrand (2026) — Fraunces + Inter, licensed under SIL OFL. */
-  --font-family-editorial-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-family-editorial-sans: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* Editorial/architectural rebrand (2026) — Archivo + Newsreader, licensed under SIL OFL. */
+  --font-family-editorial-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-family-editorial-sans: "Archivo", -apple-system, "Helvetica Neue", Arial, sans-serif;
 }

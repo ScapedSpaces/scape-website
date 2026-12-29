@@ -19,6 +19,17 @@ npm run dev
 - `src/pages/` — `Homepage`, `Services`, `ProjectGallery`, `Quote` (2-step form with working local state), ported pixel-for-pixel from `ui_kits/website/index.html` in the design system.
 - Routing is `react-router-dom` (`/`, `/services`, `/projects`, `/contact`) instead of the prototype's floating dev page-switcher, which was removed as non-production UI chrome.
 
+## Decking, pergolas, lighting and the Eva-Last range
+
+- Pages: `/decking`, `/pergolas`, `/lighting`, `/products`. The old `/services/composite-decking`, `/services/pergolas` and `/services/garden-lighting` URLs redirect to them (see `src/App.jsx`).
+- **All prices, specs, colours, warranties and FAQs live in `src/data/evalast.js`.** To change a decking rate, edit `rate` on the option there; the price strip, comparison table, estimator and the home page all read from it. Lighting prices are in `lightingPrices` in the same file.
+- Photos for these pages are in `src/assets/eva-last/`. Supplier photos are credited "Photo: Eva-Last" on the page.
+- The decking estimator and the "Quote me…" buttons link to `/contact?service=…&details=…`, which pre-fills the quote form.
+
+## Layout system
+
+Sections run edge to edge; only the content is capped. `src/styles/site.css` defines `--edge`, a side gutter that stays at the page margin on normal screens and grows on very wide ones, so photography bleeds to the screen edges while text and grids stay readable. Use `padding: … var(--edge)` on a full-width section (or the `.sx-sec` class) rather than a fixed pixel gutter, and never wrap the whole page in a `max-width` box.
+
 ## Known deviations from the prototype
 
 - **About**: the nav includes an "About" link (present in the original design's header) but no About page was ever designed. `/about` renders a plain "coming soon" stub — kept only so the 5-item nav layout matches the source; replace with a real page once one is designed.

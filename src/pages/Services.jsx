@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import { EditorialIcon } from "../components/EditorialIcon";
 import { ServiceCarousel } from "../components/ServiceCarousel";
+import { services as PRODUCT_TOPICS } from "../data/services";
+import { useHeroScrollFade } from "../hooks/useHeroScrollFade";
+import { useReveal } from "../hooks/useReveal";
+import { useCardParallax } from "../hooks/useCardParallax";
 
 import landscape1 from "../assets/services/landscape/1.jpg";
 import landscape2 from "../assets/services/landscape/2.jpg";
@@ -29,6 +33,26 @@ import lightscape6 from "../assets/services/lightscape/6.jpg";
 
 const serif = { fontFamily: "var(--font-family-editorial-serif)" };
 const sans = { fontFamily: "var(--font-family-editorial-sans)" };
+
+function TopicCard({ t }) {
+  const parallaxRef = useCardParallax(16);
+  return (
+    <Link
+      to={`/services/${t.slug}`}
+      viewTransition
+      className="scape-card"
+      style={{ position: "relative", display: "block", height: 260, overflow: "hidden", color: "inherit" }}
+    >
+      <div className="scape-card-media" style={{ position: "absolute", inset: 0 }}>
+        <img ref={parallaxRef} src={t.hero} alt={t.label} />
+      </div>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,0.8) 100%)" }} />
+      <div className="scape-card-info" style={{ position: "absolute", left: 20, right: 20, bottom: 18 }}>
+        <h4 style={{ ...serif, color: "var(--warm-white)", fontSize: 18, fontWeight: 500, margin: 0 }}>{t.label}</h4>
+      </div>
+    </Link>
+  );
+}
 
 const SERVICES = [
   {
@@ -79,17 +103,22 @@ const SERVICES = [
 ];
 
 export function Services() {
+  const heroFade = useHeroScrollFade();
+  const iconsReveal = useReveal();
+
   return (
     <div style={{ ...sans, background: "var(--warm-white)", color: "var(--text-ink)" }}>
-      <section style={{ background: "var(--charcoal)", padding: "180px 48px 64px" }}>
-        <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>SERVICES</span>
-        <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 56px", maxWidth: 640 }}>
-          Five disciplines,
-          <br />
-          one outdoor space.
-        </h1>
+      <section style={{ background: "var(--charcoal)", padding: "180px var(--edge) 64px" }}>
+        <div ref={heroFade}>
+          <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em" }}>SERVICES</span>
+          <h1 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 500, margin: "16px 0 56px", maxWidth: 640 }}>
+            Five disciplines,
+            <br />
+            one outdoor space.
+          </h1>
+        </div>
 
-        <div className="scape-services-icons" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
+        <div ref={iconsReveal} className="scape-services-icons scape-reveal" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
           {SERVICES.map((s) => (
             <a key={s.slug} href={`#${s.slug}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", maxWidth: 140, textAlign: "center" }}>
               <EditorialIcon name={s.icon} color="var(--scape-yellow)" />
@@ -126,7 +155,7 @@ export function Services() {
       {SERVICES.map((s) => (
         <section key={s.slug} id={s.slug} style={{ scrollMarginTop: 100 }}>
           <ServiceCarousel images={s.images} alt={s.name} />
-          <div style={{ padding: "56px 48px 96px", display: "flex", alignItems: "flex-start", gap: "32px", maxWidth: 900, margin: "0 auto" }}>
+          <div style={{ padding: "56px var(--gutter) 96px", display: "flex", alignItems: "flex-start", gap: "32px", maxWidth: 900, margin: "0 auto" }}>
             <EditorialIcon name={s.icon} color="var(--scape-yellow)" />
             <div>
               <span style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-secondary-ed)" }}>{s.name}</span>
@@ -137,7 +166,31 @@ export function Services() {
         </section>
       ))}
 
-      <section style={{ background: "var(--charcoal)", padding: "120px 48px", textAlign: "center" }}>
+      <section style={{ background: "var(--warm-white)", padding: "96px var(--edge)" }}>
+        <div style={{ textAlign: "center", marginBottom: 48 }}>
+          <span style={{ fontSize: 12, color: "var(--text-secondary-ed)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            Explore by Product
+          </span>
+          <h2 style={{ ...serif, fontSize: "clamp(28px, 3.5vw, 42px)", fontWeight: 500, margin: "16px 0 0" }}>
+            Go deeper on a specific product.
+          </h2>
+        </div>
+        <div className="scape-topics-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, maxWidth: 1100, margin: "0 auto" }}>
+          {PRODUCT_TOPICS.map((t) => (
+            <TopicCard key={t.slug} t={t} />
+          ))}
+        </div>
+      </section>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .scape-topics-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+
+      <section style={{ background: "var(--charcoal)", padding: "120px var(--edge)", textAlign: "center" }}>
         <h2 style={{ ...serif, color: "var(--warm-white)", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 500, margin: "0 0 32px" }}>
           Not sure where to start?
         </h2>
