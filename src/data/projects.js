@@ -116,10 +116,10 @@ export const projects = [
     name: "Möller Scape",
     location: "Stellenbosch",
     categories: ["HardScape", "LightScape"],
-    image: mollerNight,
+    image: mollerDay,
     description:
       "A lounging deck set beside the pool in Eva-Last Infinity, Tiger Cove, with a framed edge. After dark, warm LED along the fascia lifts the deck and washes the paving and lawn.",
-    gallery: [mollerNight, mollerDay, mollerNightPool],
+    gallery: [mollerDay, mollerNight, mollerNightPool],
   },
   {
     slug: "britt-scape",
