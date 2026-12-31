@@ -28,9 +28,9 @@ import tierImg from "../assets/eva-last/products/tier.jpg";
 import acousticImg from "../assets/eva-last/products/revive-acoustic.jpg";
 
 const FEATURED = [
-  { slug: "wenlock-scape", tags: "Composite deck · Pool · Entrance" },
-  { slug: "moller-scape", tags: "Composite deck · Lighting" },
-  { slug: "boon-scape", tags: "Reed façade · Pergola · Outdoor kitchen" },
+  { slug: "knight-scape", tags: "Composite deck · Plunge pool" },
+  { slug: "britt-scape", tags: "Composite deck · Pool · Braai area" },
+  { slug: "lessing-scape", tags: "Pool · Composite deck" },
 ];
 
 const TRIO = [

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function ServiceCarousel({ images, alt, height = 560, autoplayMs = 4500 }) {
+export function ServiceCarousel({ images, alt, height = "clamp(320px, 90vw, 560px)", autoplayMs = 4500 }) {
   const trackRef = useRef(null);
   const [active, setActive] = useState(0);
 

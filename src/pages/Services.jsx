@@ -31,6 +31,14 @@ import lightscape4 from "../assets/services/lightscape/4.jpg";
 import lightscape5 from "../assets/services/lightscape/5.jpg";
 import lightscape6 from "../assets/services/lightscape/6.jpg";
 
+import squiresFirePit from "../assets/projects/squires/fire-pit.jpg";
+import squiresLounge from "../assets/projects/squires/lounge.jpg";
+import squiresBorders from "../assets/projects/squires/borders.jpg";
+import squiresKitchen from "../assets/projects/squires/kitchen.jpg";
+import mollerNight from "../assets/projects/moller/night.jpg";
+import mollerNightPool from "../assets/projects/moller/night-pool.jpg";
+import wenlockLedEdge from "../assets/projects/wenlock/led-edge.jpg";
+
 const serif = { fontFamily: "var(--font-family-editorial-serif)" };
 const sans = { fontFamily: "var(--font-family-editorial-sans)" };
 
@@ -89,7 +97,8 @@ const SERVICES = [
     tagline: "Where stories are shared.",
     hook: "Gather around the warmth.",
     desc: "A fire feature creates a natural place for people to connect. Whether it's a built-in braai, modern fire pit or outdoor fireplace, we design and build spaces that extend your evenings and bring people together throughout the year.",
-    images: [firescape1, firescape2],
+    images: [squiresFirePit, squiresLounge, squiresBorders, squiresKitchen, firescape1, firescape2],
+    project: { to: "/projects/squires-scape", name: "Squires Scape" },
   },
   {
     slug: "lightscape",
@@ -98,7 +107,8 @@ const SERVICES = [
     tagline: "Where evenings come alive.",
     hook: "Designed to shine after sunset.",
     desc: "The best outdoor spaces don't disappear when the sun goes down. Our lighting designs enhance architecture, improve safety and create atmosphere, highlighting key features while extending the enjoyment of your outdoor living spaces long into the evening.",
-    images: [lightscape1, lightscape2, lightscape3, lightscape4, lightscape5, lightscape6],
+    images: [mollerNight, wenlockLedEdge, mollerNightPool, lightscape1, lightscape2, lightscape3, lightscape4, lightscape5, lightscape6],
+    project: { to: "/projects/moller-scape", name: "Möller Scape" },
   },
 ];
 
@@ -161,6 +171,11 @@ export function Services() {
               <span style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-secondary-ed)" }}>{s.name}</span>
               <h2 style={{ ...serif, fontSize: 30, fontWeight: 500, margin: "12px 0 16px" }}>{s.hook}</h2>
               <p style={{ fontSize: 15, lineHeight: 1.8, color: "var(--text-secondary-ed)", maxWidth: 560, margin: 0 }}>{s.desc}</p>
+              {s.project && (
+                <Link className="sx-link" to={s.project.to} viewTransition style={{ display: "inline-block", marginTop: 20 }}>
+                  See {s.project.name} →
+                </Link>
+              )}
             </div>
           </div>
         </section>
